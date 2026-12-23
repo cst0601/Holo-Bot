@@ -3,6 +3,7 @@ package com.alchemist.api;
 import com.alchemist.data.HoloMemberData;
 import com.alchemist.data.HoloMemberFilter;
 import com.alchemist.notifier.LiveStream;
+import io.sentry.Sentry;
 import java.text.ParseException;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -30,7 +31,12 @@ public class HoloDexLiveJsonResponse {
     logger = LoggerFactory.getLogger(HoloDexLiveJsonResponse.class);
     members = HoloMemberData.getInstance().getChannelIdNameMap();
     this.statusCode = statusCode;
-    this.body = new JSONArray(body);
+    try {
+      this.body = new JSONArray(body);
+    } catch (JSONException e)  {
+      logger.error("Error parsing JSON: " + body);
+      Sentry.captureException(e);
+    }
   }
 
   public int getStatusCode() {

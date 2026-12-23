@@ -153,9 +153,8 @@ Schedule API](https://github.com/cst0601/holo_schedule_api) repo.
 * Run: `mvn compile exec:java`
 * Test: `mvn test`
 * Build: `mvn clean package`
-  * To run the jar files in dev, since it requires gcloud (cloud logging), do a 
+  * To run the jar files in dev, since it requires gcloud (cloud logging), do a
     `gcloud auth application-default login` to get the necessary authentication.
-  * `mvn assembly:single` (deprecated)
 
 ## Sentry
 
