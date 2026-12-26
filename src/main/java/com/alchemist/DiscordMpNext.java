@@ -85,8 +85,9 @@ public class DiscordMpNext {
     ConfigSentry configSentry = Config.getConfig().configSentry;
     Sentry.init(options -> {
       options.setDsn(configSentry.dsn);
+      options.getDataCollection().forceDataCollection();
+      options.getDataCollection().setUserInfo(configSentry.sendDefaultPii);
       options.setEnvironment(configSentry.environment);
-      options.setSendDefaultPii(configSentry.sendDefaultPii);
       options.setDebug(configSentry.debug);
     });
   }
