@@ -185,7 +185,7 @@
         <plugin>
           <groupId>io.sentry</groupId>
           <artifactId>sentry-maven-plugin</artifactId>
-          <version>0.11.0</version>
+          <version>0.14.0</version>
           <extensions>true</extensions>
           <configuration>
             <!-- for showing output of sentry-cli -->
